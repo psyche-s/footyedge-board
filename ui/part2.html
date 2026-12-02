@@ -1972,7 +1972,11 @@ async function load(date=S.date){
         if(x.date&&x.date!==date)return false;
         const xi=side=>(Array.isArray(side?.predictedXI)&&side.predictedXI.length===11)||
           (Array.isArray(side?.confirmedXI)&&side.confirmedXI.length===11);
-        return !!(x.home?.name&&x.away?.name&&xi(x.home)&&xi(x.away));
+        const pending=side=>side?.lineupStatus==="unavailable"&&
+          !side?.predictedXI?.length&&!side?.confirmedXI?.length;
+        const usable=(side,other)=>xi(side)&&(xi(other)||
+          (pending(other)&&/^https:\/\//i.test(String(side.lineupSource||""))));
+        return !!(x.home?.name&&x.away?.name&&(usable(x.home,x.away)||usable(x.away,x.home)));
       });
     }
     // Re-reviewed current-day Top 3 are a dated overlay; preserve the immutable original picks for settlement.
@@ -2027,7 +2031,8 @@ async function load(date=S.date){
         game.h2hSummary={...game.h2hSummary,matches:merged.length,note:'Source-verified previous results, most recent first.'};
       }
     };
-    let games=(p?.events||[]).filter(e=>!FootyEdgeAvailability.excludedTaggedEvent?.(e)).map(e=>{
+    let games=(p?.events||[]).filter(e=>!FootyEdgeAvailability.excludedTaggedEvent?.(e)&&
+      ![e.status?.type?.name,e.competitions?.[0]?.status?.type?.name].some(status=>/^STATUS_CANCEL/i.test(status||""))).map(e=>{
       const c=e.competitions?.[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==="home")||cs[0],a=cs.find(x=>x.homeAway==="away")||cs[1],l=leagueOf(e),st=e.status?.type||{};
       const homeName=h?.team?.displayName||"Home",awayName=a?.team?.displayName||"Away",apiFixture=fixtureMap.get(fixtureMatchKey(homeName,awayName))||null,apiFixtureId=String(apiFixture?.fixture?.id||e.id);
       const base=marketOdds({}),extra=null; // Confidence-only: sportsbook inputs never enter the prediction model.
@@ -2061,6 +2066,7 @@ async function load(date=S.date){
       const key=fixtureMatchKey(homeName,awayName);
       if(knownFixtureIds.has(fid)||knownFixtureKeys.has(key))continue;
       const st=String(item?.fixture?.status?.short||"");
+      if(/^CANC(?:ELED|ELLED)?$/i.test(st))continue;
       const done=/^(FT|AET|PEN)$/i.test(st),live=/^(1H|2H|HT|ET|P|LIVE)$/i.test(st);
       games.push({
         id:fid,apiFixtureId:fid,date,year:Number(item.league?.season||S.date.slice(0,4)),
