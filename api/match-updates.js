@@ -1,7 +1,7 @@
 import {validPlayerImageURL,photoForIdentity} from "../lib/player-photos.cjs";
 // Read-only live matchday check. ESPN summary is source-labelled; no source,
 // confirmed starters or fresh injuries are invented when ESPN lacks coverage.
-const LEAGUES=new Set(["eng.1","eng.2","esp.1","ita.1","ger.1","fra.1","ned.1","por.1","tur.1","uefa.champions","uefa.europa","uefa.europa.conf","uefa.nations","usa.1","jpn.1","kor.1","ksa.1","cze.1","sco.1","sco.cis","eng.league_cup"]);
+const LEAGUES=new Set(["eng.1","eng.2","esp.1","ita.1","ger.1","fra.1","ned.1","por.1","tur.1","uefa.champions","uefa.europa","uefa.europa.conf","uefa.nations","usa.1","jpn.1","kor.1","ksa.1","cze.1","sco.1","sco.cis","eng.league_cup","eng.fa_cup"]);
 const local=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day};
 const plusDay=d=>{const x=new Date(d+"T12:00Z");x.setUTCDate(x.getUTCDate()+1);return x.toISOString().slice(0,10)};
 function extractStarters(summary){
@@ -88,7 +88,7 @@ export default async function handler(req,res){
  const hints=requestedTeams(req.query);
  if(!/^\d{5,12}$/.test(id)||!LEAGUES.has(league)||![today,plusDay(today)].includes(date))return res.status(400).json({error:"Invalid or out-of-range match."});
  res.setHeader("Cache-Control","public, s-maxage=240, stale-while-revalidate=120");
- const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(league)+"/summary?event="+encodeURIComponent(id);
+ const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+encodeURIComponent(league==="eng.fa_cup"?"eng.fa":league)+"/summary?event="+encodeURIComponent(id);
  try{
   const response=await fetch(url,{headers:{accept:"application/json"},signal:AbortSignal.timeout(5500)});
   if(!response.ok)throw Error("Provider "+response.status);

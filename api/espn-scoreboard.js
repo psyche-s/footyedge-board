@@ -52,9 +52,11 @@ export default async function handler(req,res){
     const czechTask=import("../assets/czech-first-league.mjs").then(async mod=>({
       data:await mod.loadCzechSeason(day),eventsForCzechDate:mod.eventsForCzechDate
     }));
-    const [espn,czech]=await Promise.allSettled([
+    const faCupUrl = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard?dates=" + dates + "&limit=250";
+    const [espn,czech,faCup]=await Promise.allSettled([
       fetch(url,{headers:{"accept":"application/json","user-agent":"FootyEdge/1.0"}}),
       czechTask,
+      fetch(faCupUrl, {headers:{accept:"application/json"},signal:AbortSignal.timeout(3500)}).then(response=>response.ok?response.json():null),
     ]);
     let payload=null;
     if(espn.status==="fulfilled"&&espn.value.ok){
@@ -63,6 +65,15 @@ export default async function handler(req,res){
     if(!payload){
       try{payload=await savedFixtureFallback(day)}
       catch{ return res.status(502).json({error:"Live scoreboard and dated saved fixtures unavailable"}); }
+    }
+    // The aggregate scoreboard does not reliably include early men's FA Cup rounds.
+    if (faCup.status === "fulfilled" && Array.isArray(faCup.value?.events)) {
+      const eventsById = new Map(payload.events.map(event => [String(event.id), event]));
+      for (const event of faCup.value.events) {
+        if (!event.id || !event.date || !event.competitions?.[0]?.competitors?.length) continue;
+        eventsById.set(String(event.id), { ...event, footyedgeLeague: "eng.fa_cup" });
+      }
+      payload.events = [...eventsById.values()];
     }
     // ESPN's aggregate scoreboard can omit J1; append only individually
     // identifiable, date-matched fixtures in the repository's source snapshot.
