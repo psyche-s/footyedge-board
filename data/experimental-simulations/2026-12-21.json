@@ -1,0 +1,485 @@
+{
+  "schema": "footyedge-experimental-monte-carlo-v1",
+  "modelVersion": "experimental-poisson-10000-v2",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T13:03:30.497Z",
+  "mode": "shadow_only",
+  "usedForOfficialPicks": false,
+  "simulationsPerFixture": 10000,
+  "totalSimulations": 70000,
+  "sourceDates": {
+    "research": "2026-12-21T13:03:06.759Z",
+    "analytics": "2026-12-21T13:03:25.758586+00:00",
+    "h2h": "2026-12-21",
+    "teamNews": null,
+    "standings": "2026-12-21T13:03:26.684Z"
+  },
+  "assumptions": {
+    "goalDistribution": "independent Poisson with mildly shrunk recency-weighted scoring/conceding rates",
+    "homeAdvantageMultiplier": 1.1,
+    "awayAdjustmentMultiplier": 0.94,
+    "leagueGoalBaseline": "current date-qualified prior match snapshots in research base",
+    "xgAndShots": "only verified matched team stats; xG absent for most fixtures",
+    "h2h": "3% blend when at least three verified prior meetings",
+    "standingsStrength": "ESPN season table PPG and goal difference, sample-size damped, capped goal rate adjustment",
+    "playerLineups": "context-only; no invented quantitative effect",
+    "marketOdds": "excluded",
+    "scope": "men only, all archived league fixtures"
+  },
+  "coverage": {
+    "fixtures": 7,
+    "preKickoff": 7,
+    "postKickoff": 0,
+    "atLeastEightEach": 7,
+    "shotJoined": 3,
+    "realXg": 0,
+    "projectedXI": 0,
+    "standingsJoined": 7
+  },
+  "note": "Each result is a Monte Carlo simulation count, not independently validated or calibrated betting confidence. Backtests needed before production picks or price comparisons.",
+  "fixtures": [
+    {
+      "fixtureId": "401879202",
+      "league": "eng.1",
+      "kickoff": "2026-12-21T20:00Z",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.77,
+        "away": 1.584
+      },
+      "winDrawLossPct": {
+        "homeWin": 42.23,
+        "draw": 22.79,
+        "awayWin": 34.98
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 9.75,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 9.75
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 8.41
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 7.76
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 85.41,
+        "over2_5": 65.8,
+        "under3_5": 56.2,
+        "bttsYes": 66.29
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401882765",
+      "league": "esp.1",
+      "kickoff": "2026-12-21T20:00Z",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.761,
+        "away": 1.379
+      },
+      "winDrawLossPct": {
+        "homeWin": 46.79,
+        "draw": 23.51,
+        "awayWin": 29.7
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.61,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.61
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.24
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 7.49
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 82.02,
+        "over2_5": 60.27,
+        "under3_5": 61.87,
+        "bttsYes": 61.44
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900900",
+      "league": "ksa.1",
+      "kickoff": "2026-12-21T14:45Z",
+      "home": "Al Riyadh",
+      "away": "Al Hilal",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 0.926,
+        "away": 2.205
+      },
+      "winDrawLossPct": {
+        "homeWin": 14.65,
+        "draw": 19.02,
+        "awayWin": 66.33
+      },
+      "predictedScore": "0-2",
+      "predictedScoreProbabilityPct": 10.36,
+      "mostLikelyScores": [
+        {
+          "score": "0-2",
+          "probabilityPct": 10.36
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 9.85
+        },
+        {
+          "score": "0-1",
+          "probabilityPct": 9.48
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 81.87,
+        "over2_5": 60.53,
+        "under3_5": 62.04,
+        "bttsYes": 52.98
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900903",
+      "league": "ksa.1",
+      "kickoff": "2026-12-21T17:00Z",
+      "home": "Al Ittihad",
+      "away": "Al Shabab",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.727,
+        "away": 1.453
+      },
+      "winDrawLossPct": {
+        "homeWin": 43.89,
+        "draw": 22.93,
+        "awayWin": 33.18
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.41,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.41
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 8.83
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 7.64
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 82.18,
+        "over2_5": 61.04,
+        "under3_5": 60.7,
+        "bttsYes": 62.73
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401885360",
+      "league": "por.1",
+      "kickoff": "2026-12-21T18:45Z",
+      "home": "Rio Ave",
+      "away": "Benfica",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.129,
+        "away": 2.463
+      },
+      "winDrawLossPct": {
+        "homeWin": 15.71,
+        "draw": 18.17,
+        "awayWin": 66.12
+      },
+      "predictedScore": "1-2",
+      "predictedScoreProbabilityPct": 8.96,
+      "mostLikelyScores": [
+        {
+          "score": "1-2",
+          "probabilityPct": 8.96
+        },
+        {
+          "score": "0-2",
+          "probabilityPct": 8.27
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 7.92
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 87.73,
+        "over2_5": 69.88,
+        "under3_5": 50.87,
+        "bttsYes": 62.97
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401885362",
+      "league": "por.1",
+      "kickoff": "2026-12-21T20:45Z",
+      "home": "FC Famalicao",
+      "away": "FC Porto",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.232,
+        "away": 2.265
+      },
+      "winDrawLossPct": {
+        "homeWin": 19.72,
+        "draw": 20.1,
+        "awayWin": 60.18
+      },
+      "predictedScore": "1-2",
+      "predictedScoreProbabilityPct": 9.09,
+      "mostLikelyScores": [
+        {
+          "score": "1-2",
+          "probabilityPct": 9.09
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 8.6
+        },
+        {
+          "score": "0-2",
+          "probabilityPct": 7.83
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 86.17,
+        "over2_5": 67.09,
+        "under3_5": 53.53,
+        "bttsYes": 63.29
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401888220",
+      "league": "tur.1",
+      "kickoff": "2026-12-21T17:00Z",
+      "home": "Trabzonspor",
+      "away": "Kocaelispor",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.579,
+        "away": 1.095
+      },
+      "winDrawLossPct": {
+        "homeWin": 49.27,
+        "draw": 24.68,
+        "awayWin": 26.05
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 11.87,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 11.87
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 10.98
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.51
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 74.45,
+        "over2_5": 49.34,
+        "under3_5": 72.14,
+        "bttsYes": 51.98
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 2,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    }
+  ]
+}
