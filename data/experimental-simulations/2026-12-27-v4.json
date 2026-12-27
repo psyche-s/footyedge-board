@@ -1,0 +1,2509 @@
+{
+  "schema": "footyedge-experimental-monte-carlo-v1",
+  "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T11:50:54.745Z",
+  "mode": "shadow_only",
+  "usedForOfficialPicks": false,
+  "simulationsPerFixture": 10000,
+  "totalSimulations": 50000,
+  "sourceDates": {
+    "research": "2026-12-27T11:50:25.998Z",
+    "analytics": "2026-12-27T11:50:49.087666+00:00",
+    "standings": "2026-12-27T11:50:49.997Z",
+    "h2h": "2026-12-27T11:50:27.657Z",
+    "styleEvents": "2026-12-27T11:50:50.794Z",
+    "externalAnalyst": null,
+    "v3Baseline": "2026-12-27T11:50:53.879Z"
+  },
+  "methodology": {
+    "last10": "exp-decayed recent form and opponent defensive normalization",
+    "comparableOpponents": "verified same-league season PPG and defensive goals allowed, min 2 meaningful comparables",
+    "h2h": "only prior 366 days, capped 1.5% goal mix on top of baseline",
+    "venue": "last 10 home/away results, min 3 each",
+    "lineup": "only quantitative player delta supported by dated verified sample and XI; otherwise coverage flag",
+    "possessions": "passes/tackles/fouls/shots allowed affect stat projection only with verified histories",
+    "simulation": "10,000 independent goal count draws per fixture; non-goal event totals independently modeled where data exists",
+    "noDoubleCounting": "factor shrinkage and small caps; goal outputs are uncalibrated; side market correlation still requires joint calibration",
+    "externalForecast": "Only pre-match date-verified outcome percentages from specific public Opta Analyst articles. For each affected match, 25% of simulations draw an outcome according to the external distribution and sample a score conditionally from the original V3 Poisson score distribution; the other 75% remain independent V3 score draws. Does not imply statistical independence of forecasts.",
+    "independentEventData": "V3 non-goal event forecasts preserved, no invented pass/foul/card/shots statistics",
+    "outcomeCoherence": "All WDL and goal-total frequencies recomputed from the same 10,000 score draws."
+  },
+  "coverage": {
+    "fixtures": 5,
+    "withAnalogBoth": 3,
+    "withStyle": 5,
+    "with12MonthH2H": 4,
+    "withQuantifiedLineups": 0,
+    "withExternalAnalystForecast": 0,
+    "withoutExternalForecast": 5,
+    "retrospectiveAtRun": 0
+  },
+  "limitations": [
+    "0 date-verified published external fixture forecasts; 5 other fixtures use V3-only outcome distributions.",
+    "Heuristic 25% blend has not been backtested or statistically calibrated.",
+    "Some source views show small internal forecast rounding or update discrepancies; fixture-specific article numbers are used.",
+    "Analyst reported team stats are recorded as provenance and qualitative diagnostics, not fabricated match-log xG or lineup effect.",
+    "Generated after kickoff for some fixtures; retrospective snapshots are not fair real-time previews."
+  ],
+  "fixtures": [
+    {
+      "fixtureId": "401878736",
+      "league": "eng.1",
+      "kickoff": "2026-12-27T14:00Z",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.31,
+        "away": 1.98
+      },
+      "winDrawLossPct": {
+        "homeWin": 25.52,
+        "draw": 21.94,
+        "awayWin": 52.54
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.04,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.04
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 9.23
+        },
+        {
+          "score": "0-1",
+          "probabilityPct": 7.43
+        },
+        {
+          "score": "0-2",
+          "probabilityPct": 6.7
+        },
+        {
+          "score": "1-3",
+          "probabilityPct": 6.45
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 83.81,
+        "over2_5": 64,
+        "under3_5": 57.7,
+        "bttsYes": 63.27
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 0,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ],
+        "analogGamesHome": 8,
+        "analogGamesAway": 5,
+        "eligibleRecentH2H": 0,
+        "verifiedStyleSample": true,
+        "usedVerifiedLineupDelta": false,
+        "externalMatchForecastVerified": false,
+        "externalLineupNumericalAdjustment": false
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Research-only 10k seeded rerun. External outcome predictions are a 25% experimental mixture, not verified xG features or calibrated outcome probabilities. Never use as independent statistical confirmation of the same forecast.",
+      "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+      "statTotals": {
+        "goals": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.29,
+          "lines": [
+            {
+              "line": 1.5,
+              "overPct": 83.81
+            },
+            {
+              "line": 2.5,
+              "overPct": 64
+            },
+            {
+              "line": 3.5,
+              "overPct": 42.3
+            }
+          ],
+          "source": "FootyEdge V3 opponent-conditioned goal model"
+        },
+        "corners": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.33,
+          "lines": [
+            {
+              "line": 8.5,
+              "overPct": 58.93
+            },
+            {
+              "line": 9.5,
+              "overPct": 45.72
+            },
+            {
+              "line": 10.5,
+              "overPct": 33.41
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shots": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 27.38,
+          "lines": [
+            {
+              "line": 22.5,
+              "overPct": 82.12
+            },
+            {
+              "line": 24.5,
+              "overPct": 69.71
+            },
+            {
+              "line": 26.5,
+              "overPct": 55.22
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shotsOnTarget": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.5,
+          "lines": [
+            {
+              "line": 7.5,
+              "overPct": 72.91
+            },
+            {
+              "line": 8.5,
+              "overPct": 60.95
+            },
+            {
+              "line": 9.5,
+              "overPct": 47.8
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "yellowCards": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.7,
+          "lines": [
+            {
+              "line": 2.5,
+              "overPct": 71.98
+            },
+            {
+              "line": 3.5,
+              "overPct": 50.3
+            },
+            {
+              "line": 4.5,
+              "overPct": 31.13
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "fouls": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 19.73,
+          "lines": [
+            {
+              "line": 19.5,
+              "overPct": 50.26
+            },
+            {
+              "line": 21.5,
+              "overPct": 33.03
+            },
+            {
+              "line": 23.5,
+              "overPct": 19.49
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "tackles": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 31.64,
+          "lines": [
+            {
+              "line": 20.5,
+              "overPct": 98.03
+            },
+            {
+              "line": 22.5,
+              "overPct": 95.39
+            },
+            {
+              "line": 24.5,
+              "overPct": 90.46
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "passes": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 864.41,
+          "lines": [
+            {
+              "line": 699.5,
+              "overPct": 100
+            },
+            {
+              "line": 799.5,
+              "overPct": 98.72
+            },
+            {
+              "line": 899.5,
+              "overPct": 11.6
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        }
+      },
+      "teamProjections": {
+        "home": {
+          "corners": 3.7,
+          "shots": 12.13,
+          "shotsOnTarget": 3.97,
+          "yellowCards": 1.3,
+          "fouls": 10.4,
+          "tackles": 14.7,
+          "passes": 353.5,
+          "goals": 1.31
+        },
+        "away": {
+          "corners": 5.6,
+          "shots": 15.29,
+          "shotsOnTarget": 5.54,
+          "yellowCards": 2.4,
+          "fouls": 9.4,
+          "tackles": 17,
+          "passes": 510.9,
+          "goals": 1.98
+        }
+      },
+      "statInputCoverage": {
+        "corners": "verified_sample_available",
+        "shots": "verified_sample_available",
+        "shotsOnTarget": "verified_sample_available",
+        "yellowCards": "verified_sample_available",
+        "fouls": "verified_sample_available",
+        "tackles": "verified_sample_available",
+        "passes": "verified_sample_available"
+      },
+      "playerProjections": {
+        "foulsCommitted": []
+      },
+      "factorsV3": [
+        "opponent_defensive_strength_normalization",
+        "analog_opponents_verified_strength_bin",
+        "last10_actual_venue_split",
+        "verified_recent_shots_on_target_matchup",
+        "opponent_verified_shots_allowed"
+      ],
+      "matchupContext": {
+        "recent12MonthH2H": 0,
+        "analogHome": {
+          "sample": 8,
+          "goalsFor": 0.8263183661997,
+          "goalsAgainst": 2.59004857362864,
+          "matches": [
+            "401878740",
+            "401879208",
+            "401879221",
+            "401879227",
+            "401879242",
+            "401879247",
+            "401879255",
+            "401879257"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "analogAway": {
+          "sample": 5,
+          "goalsFor": 1.348707339152488,
+          "goalsAgainst": 1.3764998205458543,
+          "matches": [
+            "401879222",
+            "401879225",
+            "401879239",
+            "401879248",
+            "401878767"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "opponentAdjustedHome": {
+          "sample": 10,
+          "attackIndex": 0.5213595208480696
+        },
+        "opponentAdjustedAway": {
+          "sample": 10,
+          "attackIndex": 0.84844672117221
+        },
+        "formations": null,
+        "missingStrengthAndStyleInputs": [
+          "quantified_lineup_impact"
+        ]
+      },
+      "coherentProjection": {
+        "meta": {
+          "simulation_count": 10000,
+          "model_status": "uncalibrated experimental research blend",
+          "seed": 1636979954,
+          "evidence_coverage": {
+            "externalForecastVerified": false,
+            "playerHeatmapsVerified": false,
+            "minuteByMinuteEventsSimulated": false
+          },
+          "score_matrix_overflow": "index 10 means 10+ goals"
+        },
+        "score_projection": {
+          "most_likely_score": "1-1",
+          "mode_probability_percentage": 10.04,
+          "projected_goals": {
+            "home_team": 1.3124,
+            "away_team": 1.9781
+          }
+        },
+        "match_outcome_probabilities": {
+          "home_win": 25.52,
+          "draw": 21.94,
+          "away_win": 52.54
+        },
+        "double_chance": {
+          "home_or_draw": 47.46,
+          "away_or_draw": 74.48
+        },
+        "market_derivatives": {
+          "both_teams_to_score": 63.27,
+          "over_1_5": 83.81,
+          "over_2_5": 64,
+          "over_3_5": 42.3,
+          "under_3_5": 57.7
+        },
+        "match_totals": {
+          "combined_projected_goals": 3.2905
+        },
+        "score_matrix_10x10_plus_overflow": [
+          [
+            378,
+            743,
+            670,
+            480,
+            246,
+            95,
+            39,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            498,
+            1004,
+            923,
+            645,
+            325,
+            135,
+            40,
+            12,
+            6,
+            0,
+            0
+          ],
+          [
+            307,
+            633,
+            623,
+            421,
+            190,
+            80,
+            20,
+            8,
+            5,
+            0,
+            0
+          ],
+          [
+            134,
+            270,
+            304,
+            169,
+            98,
+            28,
+            19,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            99,
+            85,
+            61,
+            19,
+            8,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            13,
+            29,
+            22,
+            17,
+            6,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            5,
+            2,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "minuteEngineUsed": false,
+      "externalOpinion": null
+    },
+    {
+      "fixtureId": "401879195",
+      "league": "eng.1",
+      "kickoff": "2026-12-27T16:30Z",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.57,
+        "away": 1.75
+      },
+      "winDrawLossPct": {
+        "homeWin": 34.86,
+        "draw": 23.01,
+        "awayWin": 42.13
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.27,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.27
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 9.01
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 7.66
+        },
+        {
+          "score": "2-2",
+          "probabilityPct": 6.79
+        },
+        {
+          "score": "0-1",
+          "probabilityPct": 5.86
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 84.93,
+        "over2_5": 64.57,
+        "under3_5": 57.73,
+        "bttsYes": 65.93
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ],
+        "analogGamesHome": 6,
+        "analogGamesAway": 3,
+        "eligibleRecentH2H": 1,
+        "verifiedStyleSample": true,
+        "usedVerifiedLineupDelta": false,
+        "externalMatchForecastVerified": false,
+        "externalLineupNumericalAdjustment": false
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Research-only 10k seeded rerun. External outcome predictions are a 25% experimental mixture, not verified xG features or calibrated outcome probabilities. Never use as independent statistical confirmation of the same forecast.",
+      "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+      "statTotals": {
+        "goals": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.32,
+          "lines": [
+            {
+              "line": 1.5,
+              "overPct": 84.93
+            },
+            {
+              "line": 2.5,
+              "overPct": 64.57
+            },
+            {
+              "line": 3.5,
+              "overPct": 42.27
+            }
+          ],
+          "source": "FootyEdge V3 opponent-conditioned goal model"
+        },
+        "corners": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 8.56,
+          "lines": [
+            {
+              "line": 8.5,
+              "overPct": 48.93
+            },
+            {
+              "line": 9.5,
+              "overPct": 35.48
+            },
+            {
+              "line": 10.5,
+              "overPct": 24.04
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shots": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 29.2,
+          "lines": [
+            {
+              "line": 22.5,
+              "overPct": 89.41
+            },
+            {
+              "line": 24.5,
+              "overPct": 80.73
+            },
+            {
+              "line": 26.5,
+              "overPct": 68.61
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shotsOnTarget": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.46,
+          "lines": [
+            {
+              "line": 7.5,
+              "overPct": 72.32
+            },
+            {
+              "line": 8.5,
+              "overPct": 59.75
+            },
+            {
+              "line": 9.5,
+              "overPct": 46.87
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "yellowCards": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.99,
+          "lines": [
+            {
+              "line": 2.5,
+              "overPct": 76.37
+            },
+            {
+              "line": 3.5,
+              "overPct": 56.82
+            },
+            {
+              "line": 4.5,
+              "overPct": 36.66
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "fouls": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 26.37,
+          "lines": [
+            {
+              "line": 19.5,
+              "overPct": 91.23
+            },
+            {
+              "line": 21.5,
+              "overPct": 82.91
+            },
+            {
+              "line": 23.5,
+              "overPct": 70.49
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "tackles": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 38,
+          "lines": [
+            {
+              "line": 20.5,
+              "overPct": 99.83
+            },
+            {
+              "line": 22.5,
+              "overPct": 99.6
+            },
+            {
+              "line": 24.5,
+              "overPct": 98.92
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "passes": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 885.57,
+          "lines": [
+            {
+              "line": 699.5,
+              "overPct": 100
+            },
+            {
+              "line": 799.5,
+              "overPct": 99.79
+            },
+            {
+              "line": 899.5,
+              "overPct": 32
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        }
+      },
+      "teamProjections": {
+        "home": {
+          "corners": 4.8,
+          "shots": 15.08,
+          "shotsOnTarget": 5.02,
+          "yellowCards": 1.9,
+          "fouls": 12.3,
+          "tackles": 19,
+          "passes": 493.8,
+          "goals": 1.57
+        },
+        "away": {
+          "corners": 3.8,
+          "shots": 14.13,
+          "shotsOnTarget": 4.4,
+          "yellowCards": 2.1,
+          "fouls": 14.1,
+          "tackles": 19,
+          "passes": 391.9,
+          "goals": 1.75
+        }
+      },
+      "statInputCoverage": {
+        "corners": "verified_sample_available",
+        "shots": "verified_sample_available",
+        "shotsOnTarget": "verified_sample_available",
+        "yellowCards": "verified_sample_available",
+        "fouls": "verified_sample_available",
+        "tackles": "verified_sample_available",
+        "passes": "verified_sample_available"
+      },
+      "playerProjections": {
+        "foulsCommitted": []
+      },
+      "factorsV3": [
+        "opponent_defensive_strength_normalization",
+        "analog_opponents_verified_strength_bin",
+        "last10_actual_venue_split",
+        "past_12_months_h2h_small_modifier",
+        "verified_recent_shots_on_target_matchup",
+        "opponent_verified_shots_allowed"
+      ],
+      "matchupContext": {
+        "recent12MonthH2H": 1,
+        "analogHome": {
+          "sample": 6,
+          "goalsFor": 1.601044826915834,
+          "goalsAgainst": 2.3709539531056385,
+          "matches": [
+            "401879207",
+            "401879210",
+            "401879217",
+            "401879226",
+            "401878755",
+            "401879240"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "analogAway": {
+          "sample": 3,
+          "goalsFor": 1.6841273145047377,
+          "goalsAgainst": 1.3416444618038241,
+          "matches": [
+            "401879198",
+            "401878741",
+            "401879253"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "opponentAdjustedHome": {
+          "sample": 7,
+          "attackIndex": 0.8213012028087706
+        },
+        "opponentAdjustedAway": {
+          "sample": 10,
+          "attackIndex": 0.6999634083173658
+        },
+        "formations": null,
+        "missingStrengthAndStyleInputs": [
+          "quantified_lineup_impact"
+        ]
+      },
+      "coherentProjection": {
+        "meta": {
+          "simulation_count": 10000,
+          "model_status": "uncalibrated experimental research blend",
+          "seed": 1592248466,
+          "evidence_coverage": {
+            "externalForecastVerified": false,
+            "playerHeatmapsVerified": false,
+            "minuteByMinuteEventsSimulated": false
+          },
+          "score_matrix_overflow": "index 10 means 10+ goals"
+        },
+        "score_projection": {
+          "most_likely_score": "1-1",
+          "mode_probability_percentage": 10.27,
+          "projected_goals": {
+            "home_team": 1.5728,
+            "away_team": 1.7498
+          }
+        },
+        "match_outcome_probabilities": {
+          "home_win": 34.86,
+          "draw": 23.01,
+          "away_win": 42.13
+        },
+        "double_chance": {
+          "home_or_draw": 57.87,
+          "away_or_draw": 65.14
+        },
+        "market_derivatives": {
+          "both_teams_to_score": 65.93,
+          "over_1_5": 84.93,
+          "over_2_5": 64.57,
+          "over_3_5": 42.27,
+          "under_3_5": 57.73
+        },
+        "match_totals": {
+          "combined_projected_goals": 3.3226
+        },
+        "score_matrix_10x10_plus_overflow": [
+          [
+            362,
+            586,
+            535,
+            334,
+            131,
+            52,
+            19,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            559,
+            1027,
+            901,
+            511,
+            226,
+            80,
+            24,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            474,
+            766,
+            679,
+            386,
+            188,
+            73,
+            15,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            229,
+            417,
+            344,
+            197,
+            86,
+            28,
+            10,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            80,
+            170,
+            141,
+            84,
+            32,
+            10,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            30,
+            44,
+            47,
+            33,
+            8,
+            4,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            11,
+            13,
+            14,
+            6,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "minuteEngineUsed": false,
+      "externalOpinion": null
+    },
+    {
+      "fixtureId": "401878735",
+      "league": "eng.1",
+      "kickoff": "2026-12-27T19:00Z",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.34,
+        "away": 2.18
+      },
+      "winDrawLossPct": {
+        "homeWin": 23.03,
+        "draw": 20.4,
+        "awayWin": 56.57
+      },
+      "predictedScore": "1-2",
+      "predictedScoreProbabilityPct": 9.28,
+      "mostLikelyScores": [
+        {
+          "score": "1-2",
+          "probabilityPct": 9.28
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 8.05
+        },
+        {
+          "score": "1-3",
+          "probabilityPct": 7.29
+        },
+        {
+          "score": "0-2",
+          "probabilityPct": 6.93
+        },
+        {
+          "score": "2-2",
+          "probabilityPct": 6.63
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 86.48,
+        "over2_5": 69.03,
+        "under3_5": 52.63,
+        "bttsYes": 65.63
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ],
+        "analogGamesHome": 0,
+        "analogGamesAway": 0,
+        "eligibleRecentH2H": 1,
+        "verifiedStyleSample": true,
+        "usedVerifiedLineupDelta": false,
+        "externalMatchForecastVerified": false,
+        "externalLineupNumericalAdjustment": false
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Research-only 10k seeded rerun. External outcome predictions are a 25% experimental mixture, not verified xG features or calibrated outcome probabilities. Never use as independent statistical confirmation of the same forecast.",
+      "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+      "statTotals": {
+        "goals": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.52,
+          "lines": [
+            {
+              "line": 1.5,
+              "overPct": 86.48
+            },
+            {
+              "line": 2.5,
+              "overPct": 69.03
+            },
+            {
+              "line": 3.5,
+              "overPct": 47.37
+            }
+          ],
+          "source": "FootyEdge V3 opponent-conditioned goal model"
+        },
+        "corners": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 7.98,
+          "lines": [
+            {
+              "line": 8.5,
+              "overPct": 40.65
+            },
+            {
+              "line": 9.5,
+              "overPct": 28.12
+            },
+            {
+              "line": 10.5,
+              "overPct": 18.16
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shots": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 27.67,
+          "lines": [
+            {
+              "line": 22.5,
+              "overPct": 84.09
+            },
+            {
+              "line": 24.5,
+              "overPct": 72.15
+            },
+            {
+              "line": 26.5,
+              "overPct": 57.68
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shotsOnTarget": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.97,
+          "lines": [
+            {
+              "line": 7.5,
+              "overPct": 77.34
+            },
+            {
+              "line": 8.5,
+              "overPct": 66.16
+            },
+            {
+              "line": 9.5,
+              "overPct": 54.08
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "yellowCards": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 4.18,
+          "lines": [
+            {
+              "line": 2.5,
+              "overPct": 78.34
+            },
+            {
+              "line": 3.5,
+              "overPct": 59.97
+            },
+            {
+              "line": 4.5,
+              "overPct": 40.8
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "fouls": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 21.66,
+          "lines": [
+            {
+              "line": 19.5,
+              "overPct": 66.57
+            },
+            {
+              "line": 21.5,
+              "overPct": 49.46
+            },
+            {
+              "line": 23.5,
+              "overPct": 33.01
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "tackles": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 31.42,
+          "lines": [
+            {
+              "line": 20.5,
+              "overPct": 97.8
+            },
+            {
+              "line": 22.5,
+              "overPct": 94.59
+            },
+            {
+              "line": 24.5,
+              "overPct": 89.55
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "passes": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 911.94,
+          "lines": [
+            {
+              "line": 699.5,
+              "overPct": 100
+            },
+            {
+              "line": 799.5,
+              "overPct": 99.99
+            },
+            {
+              "line": 899.5,
+              "overPct": 65.87
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        }
+      },
+      "teamProjections": {
+        "home": {
+          "corners": 3,
+          "shots": 11.72,
+          "shotsOnTarget": 4.24,
+          "yellowCards": 2.5,
+          "fouls": 11.4,
+          "tackles": 17.7,
+          "passes": 409.5,
+          "goals": 1.34
+        },
+        "away": {
+          "corners": 5,
+          "shots": 15.95,
+          "shotsOnTarget": 5.75,
+          "yellowCards": 1.7,
+          "fouls": 10.2,
+          "tackles": 13.7,
+          "passes": 502.6,
+          "goals": 2.18
+        }
+      },
+      "statInputCoverage": {
+        "corners": "verified_sample_available",
+        "shots": "verified_sample_available",
+        "shotsOnTarget": "verified_sample_available",
+        "yellowCards": "verified_sample_available",
+        "fouls": "verified_sample_available",
+        "tackles": "verified_sample_available",
+        "passes": "verified_sample_available"
+      },
+      "playerProjections": {
+        "foulsCommitted": []
+      },
+      "factorsV3": [
+        "opponent_defensive_strength_normalization",
+        "last10_actual_venue_split",
+        "past_12_months_h2h_small_modifier",
+        "verified_recent_shots_on_target_matchup",
+        "opponent_verified_shots_allowed"
+      ],
+      "matchupContext": {
+        "recent12MonthH2H": 1,
+        "analogHome": null,
+        "analogAway": null,
+        "opponentAdjustedHome": {
+          "sample": 8,
+          "attackIndex": 0.9069860430766201
+        },
+        "opponentAdjustedAway": {
+          "sample": 7,
+          "attackIndex": 1.186796204260037
+        },
+        "formations": null,
+        "missingStrengthAndStyleInputs": [
+          "quantified_lineup_impact"
+        ]
+      },
+      "coherentProjection": {
+        "meta": {
+          "simulation_count": 10000,
+          "model_status": "uncalibrated experimental research blend",
+          "seed": 2990232405,
+          "evidence_coverage": {
+            "externalForecastVerified": false,
+            "playerHeatmapsVerified": false,
+            "minuteByMinuteEventsSimulated": false
+          },
+          "score_matrix_overflow": "index 10 means 10+ goals"
+        },
+        "score_projection": {
+          "most_likely_score": "1-2",
+          "mode_probability_percentage": 9.28,
+          "projected_goals": {
+            "home_team": 1.3422,
+            "away_team": 2.1804
+          }
+        },
+        "match_outcome_probabilities": {
+          "home_win": 23.03,
+          "draw": 20.4,
+          "away_win": 56.57
+        },
+        "double_chance": {
+          "home_or_draw": 43.43,
+          "away_or_draw": 76.97
+        },
+        "market_derivatives": {
+          "both_teams_to_score": 65.63,
+          "over_1_5": 86.48,
+          "over_2_5": 69.03,
+          "over_3_5": 47.37,
+          "under_3_5": 52.63
+        },
+        "match_totals": {
+          "combined_projected_goals": 3.5226
+        },
+        "score_matrix_10x10_plus_overflow": [
+          [
+            335,
+            652,
+            693,
+            492,
+            286,
+            118,
+            46,
+            15,
+            1,
+            4,
+            0
+          ],
+          [
+            365,
+            805,
+            928,
+            729,
+            384,
+            164,
+            46,
+            12,
+            3,
+            0,
+            2
+          ],
+          [
+            247,
+            610,
+            663,
+            468,
+            222,
+            110,
+            38,
+            11,
+            4,
+            0,
+            0
+          ],
+          [
+            136,
+            269,
+            285,
+            200,
+            119,
+            54,
+            23,
+            9,
+            1,
+            0,
+            0
+          ],
+          [
+            32,
+            75,
+            88,
+            87,
+            35,
+            13,
+            6,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            10,
+            19,
+            23,
+            16,
+            12,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            5,
+            6,
+            3,
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "minuteEngineUsed": false,
+      "externalOpinion": null
+    },
+    {
+      "fixtureId": "401878299",
+      "league": "sco.1",
+      "kickoff": "2026-12-27T12:00Z",
+      "home": "Heart of Midlothian",
+      "away": "Hibernian",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 2.28,
+        "away": 1.28
+      },
+      "winDrawLossPct": {
+        "homeWin": 60.26,
+        "draw": 19.11,
+        "awayWin": 20.63
+      },
+      "predictedScore": "2-1",
+      "predictedScoreProbabilityPct": 9.72,
+      "mostLikelyScores": [
+        {
+          "score": "2-1",
+          "probabilityPct": 9.72
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 8.43
+        },
+        {
+          "score": "2-0",
+          "probabilityPct": 7.48
+        },
+        {
+          "score": "3-1",
+          "probabilityPct": 7.47
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 6.29
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 87.54,
+        "over2_5": 69.55,
+        "under3_5": 52.08,
+        "bttsYes": 65.37
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": false,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "current_season_standings_strength",
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ],
+        "analogGamesHome": 0,
+        "analogGamesAway": 0,
+        "eligibleRecentH2H": 2,
+        "verifiedStyleSample": true,
+        "usedVerifiedLineupDelta": false,
+        "externalMatchForecastVerified": false,
+        "externalLineupNumericalAdjustment": false
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Research-only 10k seeded rerun. External outcome predictions are a 25% experimental mixture, not verified xG features or calibrated outcome probabilities. Never use as independent statistical confirmation of the same forecast.",
+      "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+      "statTotals": {
+        "goals": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.56,
+          "lines": [
+            {
+              "line": 1.5,
+              "overPct": 87.54
+            },
+            {
+              "line": 2.5,
+              "overPct": 69.55
+            },
+            {
+              "line": 3.5,
+              "overPct": 47.92
+            }
+          ],
+          "source": "FootyEdge V3 opponent-conditioned goal model"
+        },
+        "corners": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 10.17,
+          "lines": [
+            {
+              "line": 8.5,
+              "overPct": 68.01
+            },
+            {
+              "line": 9.5,
+              "overPct": 55.95
+            },
+            {
+              "line": 10.5,
+              "overPct": 44.16
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shots": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 29.29,
+          "lines": [
+            {
+              "line": 22.5,
+              "overPct": 89.49
+            },
+            {
+              "line": 24.5,
+              "overPct": 80.68
+            },
+            {
+              "line": 26.5,
+              "overPct": 68.92
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shotsOnTarget": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.92,
+          "lines": [
+            {
+              "line": 7.5,
+              "overPct": 77.24
+            },
+            {
+              "line": 8.5,
+              "overPct": 65.74
+            },
+            {
+              "line": 9.5,
+              "overPct": 52.92
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "yellowCards": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 3.88,
+          "lines": [
+            {
+              "line": 2.5,
+              "overPct": 74.15
+            },
+            {
+              "line": 3.5,
+              "overPct": 54.29
+            },
+            {
+              "line": 4.5,
+              "overPct": 34.92
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "fouls": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 24.58,
+          "lines": [
+            {
+              "line": 19.5,
+              "overPct": 84.7
+            },
+            {
+              "line": 21.5,
+              "overPct": 72.68
+            },
+            {
+              "line": 23.5,
+              "overPct": 56.82
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "tackles": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 27.27,
+          "lines": [
+            {
+              "line": 20.5,
+              "overPct": 90.59
+            },
+            {
+              "line": 22.5,
+              "overPct": 81.63
+            },
+            {
+              "line": 24.5,
+              "overPct": 68.67
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "passes": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 849.22,
+          "lines": [
+            {
+              "line": 699.5,
+              "overPct": 100
+            },
+            {
+              "line": 799.5,
+              "overPct": 95.33
+            },
+            {
+              "line": 899.5,
+              "overPct": 4.24
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        }
+      },
+      "teamProjections": {
+        "home": {
+          "corners": 5.6,
+          "shots": 17.15,
+          "shotsOnTarget": 6.64,
+          "yellowCards": 2.2,
+          "fouls": 12.5,
+          "tackles": 16.2,
+          "passes": 419.4,
+          "goals": 2.28
+        },
+        "away": {
+          "corners": 4.56,
+          "shots": 12.14,
+          "shotsOnTarget": 3.25,
+          "yellowCards": 1.67,
+          "fouls": 12,
+          "tackles": 11,
+          "passes": 429.89,
+          "goals": 1.28
+        }
+      },
+      "statInputCoverage": {
+        "corners": "verified_sample_available",
+        "shots": "verified_sample_available",
+        "shotsOnTarget": "verified_sample_available",
+        "yellowCards": "verified_sample_available",
+        "fouls": "verified_sample_available",
+        "tackles": "verified_sample_available",
+        "passes": "verified_sample_available"
+      },
+      "playerProjections": {
+        "foulsCommitted": []
+      },
+      "factorsV3": [
+        "last10_actual_venue_split",
+        "past_12_months_h2h_small_modifier",
+        "verified_recent_shots_on_target_matchup",
+        "opponent_verified_shots_allowed"
+      ],
+      "matchupContext": {
+        "recent12MonthH2H": 2,
+        "analogHome": null,
+        "analogAway": null,
+        "opponentAdjustedHome": null,
+        "opponentAdjustedAway": null,
+        "formations": null,
+        "missingStrengthAndStyleInputs": [
+          "quantified_lineup_impact"
+        ]
+      },
+      "coherentProjection": {
+        "meta": {
+          "simulation_count": 10000,
+          "model_status": "uncalibrated experimental research blend",
+          "seed": 4152011662,
+          "evidence_coverage": {
+            "externalForecastVerified": false,
+            "playerHeatmapsVerified": false,
+            "minuteByMinuteEventsSimulated": false
+          },
+          "score_matrix_overflow": "index 10 means 10+ goals"
+        },
+        "score_projection": {
+          "most_likely_score": "2-1",
+          "mode_probability_percentage": 9.72,
+          "projected_goals": {
+            "home_team": 2.2828,
+            "away_team": 1.2796
+          }
+        },
+        "match_outcome_probabilities": {
+          "home_win": 60.26,
+          "draw": 19.11,
+          "away_win": 20.63
+        },
+        "double_chance": {
+          "home_or_draw": 79.37,
+          "away_or_draw": 39.74
+        },
+        "market_derivatives": {
+          "both_teams_to_score": 65.37,
+          "over_1_5": 87.54,
+          "over_2_5": 69.55,
+          "over_3_5": 47.92,
+          "under_3_5": 52.08
+        },
+        "match_totals": {
+          "combined_projected_goals": 3.5624
+        },
+        "score_matrix_10x10_plus_overflow": [
+          [
+            246,
+            371,
+            208,
+            99,
+            38,
+            13,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            629,
+            843,
+            525,
+            235,
+            87,
+            18,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            748,
+            972,
+            612,
+            273,
+            81,
+            20,
+            7,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            567,
+            747,
+            468,
+            180,
+            43,
+            23,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            307,
+            431,
+            255,
+            111,
+            26,
+            8,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            145,
+            195,
+            100,
+            58,
+            12,
+            3,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            68,
+            65,
+            37,
+            18,
+            3,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            24,
+            6,
+            5,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            10,
+            4,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "minuteEngineUsed": false,
+      "externalOpinion": null
+    },
+    {
+      "fixtureId": "401885351",
+      "league": "por.1",
+      "kickoff": "2026-12-27T15:30Z",
+      "home": "Santa Clara",
+      "away": "Estrela",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.63,
+        "away": 0.98
+      },
+      "winDrawLossPct": {
+        "homeWin": 52.76,
+        "draw": 24.56,
+        "awayWin": 22.68
+      },
+      "predictedScore": "1-0",
+      "predictedScoreProbabilityPct": 11.75,
+      "mostLikelyScores": [
+        {
+          "score": "1-0",
+          "probabilityPct": 11.75
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 11.38
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.89
+        },
+        {
+          "score": "2-0",
+          "probabilityPct": 9.33
+        },
+        {
+          "score": "0-0",
+          "probabilityPct": 7.81
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 73.11,
+        "over2_5": 48.82,
+        "under3_5": 73.26,
+        "bttsYes": 50.25
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 4,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ],
+        "analogGamesHome": 5,
+        "analogGamesAway": 3,
+        "eligibleRecentH2H": 1,
+        "verifiedStyleSample": true,
+        "usedVerifiedLineupDelta": false,
+        "externalMatchForecastVerified": false,
+        "externalLineupNumericalAdjustment": false
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Research-only 10k seeded rerun. External outcome predictions are a 25% experimental mixture, not verified xG features or calibrated outcome probabilities. Never use as independent statistical confirmation of the same forecast.",
+      "modelVersion": "opponent-conditioned-analyst-hybrid-v4",
+      "statTotals": {
+        "goals": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 2.6,
+          "lines": [
+            {
+              "line": 1.5,
+              "overPct": 73.11
+            },
+            {
+              "line": 2.5,
+              "overPct": 48.82
+            },
+            {
+              "line": 3.5,
+              "overPct": 26.74
+            }
+          ],
+          "source": "FootyEdge V3 opponent-conditioned goal model"
+        },
+        "corners": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 9.01,
+          "lines": [
+            {
+              "line": 8.5,
+              "overPct": 54.49
+            },
+            {
+              "line": 9.5,
+              "overPct": 42.08
+            },
+            {
+              "line": 10.5,
+              "overPct": 29.53
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shots": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 25.55,
+          "lines": [
+            {
+              "line": 22.5,
+              "overPct": 72.56
+            },
+            {
+              "line": 24.5,
+              "overPct": 57.2
+            },
+            {
+              "line": 26.5,
+              "overPct": 41.05
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "shotsOnTarget": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 7.13,
+          "lines": [
+            {
+              "line": 7.5,
+              "overPct": 41.53
+            },
+            {
+              "line": 8.5,
+              "overPct": 28.7
+            },
+            {
+              "line": 9.5,
+              "overPct": 18.6
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "yellowCards": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 5.27,
+          "lines": [
+            {
+              "line": 2.5,
+              "overPct": 89.81
+            },
+            {
+              "line": 3.5,
+              "overPct": 77.06
+            },
+            {
+              "line": 4.5,
+              "overPct": 60.96
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "fouls": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 30.58,
+          "lines": [
+            {
+              "line": 19.5,
+              "overPct": 98.07
+            },
+            {
+              "line": 21.5,
+              "overPct": 95.36
+            },
+            {
+              "line": 23.5,
+              "overPct": 90.36
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "tackles": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 32.09,
+          "lines": [
+            {
+              "line": 20.5,
+              "overPct": 98.53
+            },
+            {
+              "line": 22.5,
+              "overPct": 96.22
+            },
+            {
+              "line": 24.5,
+              "overPct": 91.33
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        },
+        "passes": {
+          "status": "modeled_from_verified_inputs",
+          "projection": 749.94,
+          "lines": [
+            {
+              "line": 699.5,
+              "overPct": 96.63
+            },
+            {
+              "line": 799.5,
+              "overPct": 3.53
+            },
+            {
+              "line": 899.5,
+              "overPct": 0
+            }
+          ],
+          "source": "verified source-specific team match samples"
+        }
+      },
+      "teamProjections": {
+        "home": {
+          "corners": 5.38,
+          "shots": 13.76,
+          "shotsOnTarget": 4.02,
+          "yellowCards": 3.25,
+          "fouls": 16.5,
+          "tackles": 15.5,
+          "passes": 382.75,
+          "goals": 1.63
+        },
+        "away": {
+          "corners": 3.63,
+          "shots": 11.79,
+          "shotsOnTarget": 3.14,
+          "yellowCards": 2,
+          "fouls": 14,
+          "tackles": 16.63,
+          "passes": 367.38,
+          "goals": 0.98
+        }
+      },
+      "statInputCoverage": {
+        "corners": "verified_sample_available",
+        "shots": "verified_sample_available",
+        "shotsOnTarget": "verified_sample_available",
+        "yellowCards": "verified_sample_available",
+        "fouls": "verified_sample_available",
+        "tackles": "verified_sample_available",
+        "passes": "verified_sample_available"
+      },
+      "playerProjections": {
+        "foulsCommitted": []
+      },
+      "factorsV3": [
+        "opponent_defensive_strength_normalization",
+        "analog_opponents_verified_strength_bin",
+        "last10_actual_venue_split",
+        "past_12_months_h2h_small_modifier",
+        "verified_recent_shots_on_target_matchup",
+        "opponent_verified_shots_allowed"
+      ],
+      "matchupContext": {
+        "recent12MonthH2H": 1,
+        "analogHome": {
+          "sample": 5,
+          "goalsFor": 1.2822954410918197,
+          "goalsAgainst": 0.625591471335639,
+          "matches": [
+            "401885359",
+            "401885373",
+            "401885388",
+            "401885406",
+            "401885426"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "analogAway": {
+          "sample": 3,
+          "goalsFor": 0.7681097361228483,
+          "goalsAgainst": 0.38265320904507305,
+          "matches": [
+            "401885383",
+            "401885385",
+            "401885428"
+          ],
+          "method": "recent league-opponents matched by verified PPG and defensive output"
+        },
+        "opponentAdjustedHome": {
+          "sample": 8,
+          "attackIndex": 0.6848705641796334
+        },
+        "opponentAdjustedAway": {
+          "sample": 8,
+          "attackIndex": 0.6881206362616021
+        },
+        "formations": null,
+        "missingStrengthAndStyleInputs": [
+          "quantified_lineup_impact"
+        ]
+      },
+      "coherentProjection": {
+        "meta": {
+          "simulation_count": 10000,
+          "model_status": "uncalibrated experimental research blend",
+          "seed": 2724217451,
+          "evidence_coverage": {
+            "externalForecastVerified": false,
+            "playerHeatmapsVerified": false,
+            "minuteByMinuteEventsSimulated": false
+          },
+          "score_matrix_overflow": "index 10 means 10+ goals"
+        },
+        "score_projection": {
+          "most_likely_score": "1-0",
+          "mode_probability_percentage": 11.75,
+          "projected_goals": {
+            "home_team": 1.6265,
+            "away_team": 0.9755
+          }
+        },
+        "match_outcome_probabilities": {
+          "home_win": 52.76,
+          "draw": 24.56,
+          "away_win": 22.68
+        },
+        "double_chance": {
+          "home_or_draw": 77.32,
+          "away_or_draw": 47.24
+        },
+        "market_derivatives": {
+          "both_teams_to_score": 50.25,
+          "over_1_5": 73.11,
+          "over_2_5": 48.82,
+          "over_3_5": 26.74,
+          "under_3_5": 73.26
+        },
+        "match_totals": {
+          "combined_projected_goals": 2.602
+        },
+        "score_matrix_10x10_plus_overflow": [
+          [
+            781,
+            733,
+            358,
+            115,
+            27,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1175,
+            1138,
+            577,
+            173,
+            50,
+            10,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            933,
+            989,
+            453,
+            146,
+            35,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            527,
+            553,
+            282,
+            79,
+            21,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            212,
+            231,
+            99,
+            34,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            78,
+            56,
+            31,
+            12,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            24,
+            14,
+            9,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            3,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "minuteEngineUsed": false,
+      "externalOpinion": null
+    }
+  ]
+}
