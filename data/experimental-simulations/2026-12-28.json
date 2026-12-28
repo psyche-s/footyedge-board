@@ -1,0 +1,232 @@
+{
+  "schema": "footyedge-experimental-monte-carlo-v1",
+  "modelVersion": "experimental-poisson-10000-v2",
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T14:23:52.189Z",
+  "mode": "shadow_only",
+  "usedForOfficialPicks": false,
+  "simulationsPerFixture": 10000,
+  "totalSimulations": 30000,
+  "sourceDates": {
+    "research": "2026-12-28T14:23:27.963Z",
+    "analytics": "2026-12-28T14:23:48.770686+00:00",
+    "h2h": "2026-12-28",
+    "teamNews": null,
+    "standings": "2026-12-28T14:23:49.092Z"
+  },
+  "assumptions": {
+    "goalDistribution": "independent Poisson with mildly shrunk recency-weighted scoring/conceding rates",
+    "homeAdvantageMultiplier": 1.1,
+    "awayAdjustmentMultiplier": 0.94,
+    "leagueGoalBaseline": "current date-qualified prior match snapshots in research base",
+    "xgAndShots": "only verified matched team stats; xG absent for most fixtures",
+    "h2h": "3% blend when at least three verified prior meetings",
+    "standingsStrength": "ESPN season table PPG and goal difference, sample-size damped, capped goal rate adjustment",
+    "playerLineups": "context-only; no invented quantitative effect",
+    "marketOdds": "excluded",
+    "scope": "men only, all archived league fixtures"
+  },
+  "coverage": {
+    "fixtures": 3,
+    "preKickoff": 3,
+    "postKickoff": 0,
+    "atLeastEightEach": 3,
+    "shotJoined": 1,
+    "realXg": 0,
+    "projectedXI": 0,
+    "standingsJoined": 3
+  },
+  "note": "Each result is a Monte Carlo simulation count, not independently validated or calibrated betting confidence. Backtests needed before production picks or price comparisons.",
+  "fixtures": [
+    {
+      "fixtureId": "401885354",
+      "league": "por.1",
+      "kickoff": "2026-12-28T18:00Z",
+      "home": "Maritimo",
+      "away": "Braga",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.205,
+        "away": 2.077
+      },
+      "winDrawLossPct": {
+        "homeWin": 22.34,
+        "draw": 20.57,
+        "awayWin": 57.09
+      },
+      "predictedScore": "1-2",
+      "predictedScoreProbabilityPct": 10.21,
+      "mostLikelyScores": [
+        {
+          "score": "1-2",
+          "probabilityPct": 10.21
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 9.81
+        },
+        {
+          "score": "0-2",
+          "probabilityPct": 7.96
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 84.17,
+        "over2_5": 63.49,
+        "under3_5": 59.88,
+        "bttsYes": 61.19
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401885355",
+      "league": "por.1",
+      "kickoff": "2026-12-28T18:45Z",
+      "home": "Gil Vicente",
+      "away": "Arouca",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.48,
+        "away": 1.22
+      },
+      "winDrawLossPct": {
+        "homeWin": 44.54,
+        "draw": 25.21,
+        "awayWin": 30.25
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 11.31,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 11.31
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 10.46
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.97
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 74.24,
+        "over2_5": 50.74,
+        "under3_5": 72.09,
+        "bttsYes": 53.66
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": true,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "source_join_verified_team_shots_on_target",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401885352",
+      "league": "por.1",
+      "kickoff": "2026-12-28T20:45Z",
+      "home": "FC Porto",
+      "away": "C.D. Nacional",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 2.359,
+        "away": 0.863
+      },
+      "winDrawLossPct": {
+        "homeWin": 70.38,
+        "draw": 17.54,
+        "awayWin": 12.08
+      },
+      "predictedScore": "2-0",
+      "predictedScoreProbabilityPct": 10.84,
+      "mostLikelyScores": [
+        {
+          "score": "2-0",
+          "probabilityPct": 10.84
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.56
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 9.24
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 83.19,
+        "over2_5": 62.79,
+        "under3_5": 59.12,
+        "bttsYes": 52.76
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    }
+  ]
+}
