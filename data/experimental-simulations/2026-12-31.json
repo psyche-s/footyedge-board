@@ -1,0 +1,230 @@
+{
+  "schema": "footyedge-experimental-monte-carlo-v1",
+  "modelVersion": "experimental-poisson-10000-v2",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T13:10:59.166Z",
+  "mode": "shadow_only",
+  "usedForOfficialPicks": false,
+  "simulationsPerFixture": 10000,
+  "totalSimulations": 30000,
+  "sourceDates": {
+    "research": "2026-12-31T13:10:34.105Z",
+    "analytics": "2026-12-31T13:10:56.195043+00:00",
+    "h2h": "2026-12-31",
+    "teamNews": null,
+    "standings": "2026-12-31T13:10:56.789Z"
+  },
+  "assumptions": {
+    "goalDistribution": "independent Poisson with mildly shrunk recency-weighted scoring/conceding rates",
+    "homeAdvantageMultiplier": 1.1,
+    "awayAdjustmentMultiplier": 0.94,
+    "leagueGoalBaseline": "current date-qualified prior match snapshots in research base",
+    "xgAndShots": "only verified matched team stats; xG absent for most fixtures",
+    "h2h": "3% blend when at least three verified prior meetings",
+    "standingsStrength": "ESPN season table PPG and goal difference, sample-size damped, capped goal rate adjustment",
+    "playerLineups": "context-only; no invented quantitative effect",
+    "marketOdds": "excluded",
+    "scope": "men only, all archived league fixtures"
+  },
+  "coverage": {
+    "fixtures": 3,
+    "preKickoff": 2,
+    "postKickoff": 1,
+    "atLeastEightEach": 3,
+    "shotJoined": 0,
+    "realXg": 0,
+    "projectedXI": 0,
+    "standingsJoined": 3
+  },
+  "note": "Each result is a Monte Carlo simulation count, not independently validated or calibrated betting confidence. Backtests needed before production picks or price comparisons.",
+  "fixtures": [
+    {
+      "fixtureId": "401900844",
+      "league": "ksa.1",
+      "kickoff": "2026-12-31T13:10Z",
+      "home": "Al Ettifaq",
+      "away": "Al Fayha",
+      "status": "post_kickoff_research_run_not_valid_pre_match",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.786,
+        "away": 1.427
+      },
+      "winDrawLossPct": {
+        "homeWin": 46.2,
+        "draw": 23.03,
+        "awayWin": 30.77
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.11,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.11
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.3
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 7.71
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 83.23,
+        "over2_5": 62.49,
+        "under3_5": 60.38,
+        "bttsYes": 63.12
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900842",
+      "league": "ksa.1",
+      "kickoff": "2026-12-31T15:10Z",
+      "home": "Al Kholood",
+      "away": "Al Hazem",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 2.285,
+        "away": 1.515
+      },
+      "winDrawLossPct": {
+        "homeWin": 54.72,
+        "draw": 20.01,
+        "awayWin": 25.27
+      },
+      "predictedScore": "2-1",
+      "predictedScoreProbabilityPct": 9.2,
+      "mostLikelyScores": [
+        {
+          "score": "2-1",
+          "probabilityPct": 9.2
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 7.87
+        },
+        {
+          "score": "3-1",
+          "probabilityPct": 6.85
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 89.51,
+        "over2_5": 73.55,
+        "under3_5": 46.89,
+        "bttsYes": 71.2
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 2,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900843",
+      "league": "ksa.1",
+      "kickoff": "2026-12-31T17:00Z",
+      "home": "Al Ittihad",
+      "away": "Al Taawoun",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.907,
+        "away": 1.193
+      },
+      "winDrawLossPct": {
+        "homeWin": 54.21,
+        "draw": 21.85,
+        "awayWin": 23.94
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.17,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.17
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.69
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 8.69
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 81.06,
+        "over2_5": 59.71,
+        "under3_5": 63.2,
+        "bttsYes": 58.28
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    }
+  ]
+}
