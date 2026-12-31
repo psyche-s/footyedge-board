@@ -6,29 +6,78 @@
 <meta name="theme-color" content="#031008">
 <title>FootyEdge — Soccer Research & Picks</title>
 <style>
-:root{--bg:#031008;--panel:rgba(6,24,14,.88);--panel2:#07160d;--line:#1c442d;--text:#f4f8f5;--muted:#93a89c;--green:#47e590;--green2:#27c874}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,rgba(56,223,132,.08),transparent 32rem),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.shell{min-height:100vh}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:auto;padding:0 22px;border-bottom:1px solid rgba(65,126,88,.18)}
-.logo{font-weight:950;font-size:23px;letter-spacing:-1px}.logo span{color:var(--green)}
-.links{display:flex;align-items:center;gap:26px}.links a{font-size:13px;font-weight:750;color:#9eb0a6}.links a.active,.links a:hover{color:#fff}.links a.active:after{content:"";display:block;height:2px;background:var(--green);margin-top:7px;border-radius:2px}
-.hero{max-width:1180px;margin:0 auto;padding:28px 22px 24px}
-.heroVisual{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#07160d,#05140c);box-shadow:0 28px 70px rgba(0,0,0,.28)}
-.heroStage{position:relative;height:clamp(300px,31vw,390px);overflow:hidden;background:#07150d}
-.heroStage>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center}
-.heroStage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,9,5,.04) 0%,rgba(2,10,6,.10) 28%,rgba(2,10,6,.34) 55%,rgba(2,10,6,.78) 82%,#07160d 100%),linear-gradient(90deg,rgba(2,10,6,.25),transparent 38%,transparent 68%,rgba(2,10,6,.22));pointer-events:none}
-.heroBrand{position:absolute;z-index:2;left:34px;right:34px;bottom:28px;max-width:820px}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:900}.heroBrand h1{font-size:58px;line-height:.95;letter-spacing:-3px;margin:8px 0 10px}.heroBrand h1 span{color:var(--green)}.tag{font-size:18px;color:#dce7e0;font-weight:700;margin:0}
-.heroCopy{padding:22px 34px 32px;max-width:820px}.heroIntro{margin:0;color:#b6c6bd;font-size:13px;line-height:1.62}.heroMicro{margin:12px 0 0;color:#7f9588;font-size:11px;line-height:1.55}
-.grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;margin-top:14px}.card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(8,27,16,.94),rgba(5,20,12,.94));border-radius:18px;padding:20px;min-width:0}.card h2{font-size:18px;margin:0 0 11px}.card h2 span{color:var(--green)}
-.rate{display:grid;place-items:center;text-align:center}.rateLabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8da194;font-weight:850}.rateStrong{font-size:50px;font-weight:950;letter-spacing:-2px;margin:8px 0 0}.ratePct{font-size:17px;color:var(--green);font-weight:900}.rateMeta{font-size:11px;color:#809589;margin-top:8px}
-.rateColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;align-items:center}.ratePeriod{min-width:0;padding:0 8px}.ratePeriod+.ratePeriod{border-left:1px solid #1c442d}.rateColumns .rateStrong{font-size:clamp(26px,3vw,40px);letter-spacing:-1px}.rateColumns .ratePct{font-size:clamp(11px,1.4vw,15px)}.rateColumns .rateMeta{font-size:9px;line-height:1.5}.support{margin-top:16px}.supportCta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 16px;border-radius:12px;background:#5f7fff;color:#fff;font-family:inherit;font-size:13px;font-weight:900;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.supportIcon{width:24px;height:30px;display:block;object-fit:contain;flex:0 0 auto}.supportArrow{font-size:14px;line-height:1;opacity:.9}
-.topCard{padding:0;overflow:hidden}.topHead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 20px;border-bottom:1px solid #12301f}.topHead h2{margin:0}.topHead small{color:#71887b;font-size:10px}.topList{display:grid;padding:9px 12px}.pick{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid #10291b}.pick:last-child{border-bottom:0}.rank{width:26px;height:26px;border-radius:8px;background:#123522;color:var(--green);display:grid;place-items:center;font-size:10px;font-weight:900}.fixture{font-size:12px;font-weight:800}.selection{font-size:10px;color:#88a095;margin-top:3px}.confidence{font-size:11px;color:#d9e7de;font-weight:850}.cta{display:flex;justify-content:center;align-items:center;gap:9px;min-height:46px;margin:5px 12px 13px;padding:0 16px;border-radius:12px;background:linear-gradient(135deg,#4be995,#27cc76);color:#031008;font-family:inherit;font-weight:900;font-size:13px;line-height:1}.loading{padding:24px;text-align:center;color:#73897c;font-size:11px}
-.footer{max-width:1180px;margin:0 auto;padding:0 22px 28px;color:#5f7769;font-size:6px;line-height:1.5;text-align:left}
-#boardProbe{position:absolute!important;left:-10000px!important;top:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;border:0!important}
-@media(max-width:900px){.grid{grid-template-columns:.8fr 1.2fr}}
-@media(max-width:640px){.nav{height:58px;padding:0 14px;gap:12px}.logo{font-size:19px}.links{gap:10px}.links a{font-size:10px}.hero{padding:16px 12px 18px}.heroVisual{border-radius:17px}.heroStage{height:285px}.heroStage>img{object-fit:cover;object-position:center center}.heroStage:after{background:linear-gradient(180deg,rgba(2,9,5,.03) 0%,rgba(2,10,6,.12) 24%,rgba(2,10,6,.38) 53%,rgba(2,10,6,.82) 82%,#07160d 100%)}.heroBrand{left:22px;right:22px;bottom:22px}.heroBrand h1{font-size:39px;letter-spacing:-2px}.tag{font-size:13px}.heroCopy{padding:16px 22px 22px}.heroIntro{font-size:12px;line-height:1.58}.heroMicro{margin-top:10px;font-size:10.5px}.grid{grid-template-columns:1fr;gap:10px;margin-top:10px}.topCard{grid-column:auto}.card{border-radius:14px;padding:16px}.topCard{padding:0}.rateStrong{font-size:43px}.supportCta{min-height:46px;font-size:13px}.footer{padding:0 14px 22px}}
-
-.fe-homeLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 11px 12px}.fe-homeLinks .cta{margin:0;min-width:0;padding:0 10px}.fe-fixtureCta{background:#0e2d1e!important;border:1px solid #2c915b!important;color:#c9f8db!important}@media(max-width:550px){.fe-homeLinks{grid-template-columns:1fr 1fr}.fe-homeLinks .cta{font-size:11px!important}}
+:root {
+  color-scheme: dark;
+  --page: #101615;
+  --surface: #19211e;
+  --rule: #35413b;
+  --ink: #f2f5ec;
+  --secondary: #afbeb4;
+  --accent: #c2f879;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.shell { width: min(1160px, 100%); padding: 0 clamp(16px, 4vw, 48px); margin: auto; }
+.nav, .links, .topHead, .heroCopy, .supportCta, .cta { display: flex; align-items: center; }
+.nav { justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.logo { font-weight: 850; font-size: 24px; letter-spacing: -.06em; }
+.logo span, .active, a:hover { color: var(--accent); }
+.links { gap: clamp(12px, 3vw, 30px); }
+.links a { padding: 10px 0; font-size: 14px; font-weight: 600; }
+.active { box-shadow: inset 0 -2px var(--accent); }
+.hero { padding: 22px 0; }
+.heroVisual, .card { overflow: hidden; border-radius: 14px; border: 1px solid var(--rule); background: var(--surface); }
+.heroStage { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(170px, 19vw, 245px); background: #193625; }
+.heroStage img, .heroStage::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.heroStage img { object-fit: cover; object-position: center 45%; }
+.heroStage::after { content: ""; background: linear-gradient(80deg, #091910ed, #09191099 42%, transparent); }
+.heroBrand { padding: clamp(20px, 4vw, 44px); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(40px, 7vw, 82px); line-height: 1; letter-spacing: -.065em; }
+.tag { margin-top: 8px; color: #e0eada; }
+.heroCopy { flex-wrap: wrap; gap: 4px 16px; padding: 14px 22px; font-size: 13px; }
+.heroMicro, .selection, .rateMeta, .topHead small, .footer { color: var(--secondary); }
+.support { margin-left: auto; }
+.supportCta { gap: 6px; min-height: 36px; }
+.supportIcon { width: 14px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.topHead, .rate h2 { padding: 18px 20px; border-bottom: 1px solid var(--rule); }
+.topHead { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h2 { font-size: 20px; letter-spacing: -.035em; }
+.topHead small, .rateMeta { font-size: 12px; }
+.pick { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.topList { padding: 0 20px; }
+.rank, .confidence, .ratePct { color: var(--accent); font-variant-numeric: tabular-nums; }
+.rank { font-family: monospace; }
+.fixture { font-weight: 700; overflow-wrap: anywhere; }
+.selection, .confidence { font-size: 13px; }
+.loading { padding: 24px 0; color: var(--secondary); }
+.fe-homeLinks, .rateColumns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 18px; }
+.cta { justify-content: center; gap: 8px; min-height: 44px; text-align: center; border-radius: 7px; font-size: 14px; font-weight: 700; background: var(--accent); color: #142013; }
+.cta:hover { color: #142013; background: #ddffad; }
+.fe-fixtureCta { color: var(--ink); background: transparent; border: 1px solid var(--rule); }
+.ratePeriod { padding: 0 6px; }
+.ratePeriod + .ratePeriod { border-left: 1px solid var(--rule); padding-left: 14px; }
+.rateLabel { font-size: 12px; font-weight: 650; }
+.rateStrong { margin: 6px 0; font-size: clamp(22px,3vw,38px); font-weight: 750; letter-spacing: -.06em; line-height: 1.2; }
+.ratePct { font-size: 14px; }
+.rateMeta { margin-top: 7px; }
+.footer { padding: 0 0 24px; font-size: 12px; max-width: 92ch; }
+#boardProbe { position: absolute; left: -10000px; width: 1px; height: 1px; border: 0; pointer-events: none; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .support { margin-left: 0; }
+}
+@media (max-width: 540px) {
+  .nav { align-items: flex-start; flex-direction: column; gap: 0; padding-bottom: 0; }
+  .links { width: 100%; justify-content: space-between; gap: 5px; }
+  .hero { padding-top: 14px; }
+  .heroCopy { align-items: flex-start; flex-direction: column; }
+  .topHead, .rate h2 { padding: 14px 16px; }
+  .topList { padding: 0 14px; }
+}
 </style>
 </head>
 <body>
@@ -36,7 +85,7 @@ a{color:inherit;text-decoration:none}.shell{min-height:100vh}
   <nav class="nav">
     <a class="logo" href="./">Footy<span>Edge</span></a>
     <div class="links">
-      <a class="active" href="./">Home</a>
+      <a class="active" aria-current="page" href="./">Home</a>
       <a href="top-picks.html">Top Picks</a><a href="picks.html">Fixtures</a>
       <a href="hit-rate.html">Hit Rate</a><a href="about.html">About</a>
     </div>
@@ -47,14 +96,14 @@ a{color:inherit;text-decoration:none}.shell{min-height:100vh}
       <div class="heroStage">
         <img id="heroImage" alt="" aria-hidden="true">
         <div class="heroBrand">
-          <div class="eyebrow">Soccer intelligence</div>
-          <h1>Footy<span>Edge</span></h1>
-          <p class="tag">Sharper soccer research. Smarter picks.</p>
+          
+          <h1>Matchday board</h1>
+          <p class="tag">Fixtures, picks and performance</p>
         </div>
       </div>
       <div class="heroCopy">
-        <p class="heroIntro">FootyEdge is completely free to use. It brings stats, trends, form, H2H, projections and evidence-based analysis into one clean place so you can research matches and make your own picks.</p>
-        <p class="heroMicro">Nothing is behind a paywall. No picks are guaranteed. Gamble responsibly.</p>
+        <p class="heroIntro">Explore form, head-to-head records and projections for free.</p>
+        <p class="heroMicro">No picks are guaranteed. Gamble responsibly.</p>
         <div class="support">
           <a class="supportCta" href="https://www.buymeacoffee.com/sPsyche" target="_blank" rel="noopener" aria-label="Support FootyEdge">
             <img class="supportIcon" src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="" aria-hidden="true"><span>Support FootyEdge</span><span class="supportArrow" aria-hidden="true">↗</span>
@@ -64,7 +113,13 @@ a{color:inherit;text-decoration:none}.shell{min-height:100vh}
     </section>
 
     <section class="grid">
+      <article class="card topCard">
+        <div class="topHead"><h2>Today’s Top 5 Picks</h2><small>Live snapshot</small></div>
+        <div class="topList" id="topList"><div class="loading">Loading today’s published picks…</div></div>
+        <div class="fe-homeLinks"><a class="cta" href="top-picks.html">All top picks <span>→</span></a><a class="cta fe-fixtureCta" href="picks.html">Today’s fixtures <span>→</span></a></div>
+      </article>
       <article class="card rate">
+        <h2>Track record</h2>
         <div class="rateColumns">
           <div class="ratePeriod"><div class="rateLabel" id="monthTrackingLabel">Oct Tracking</div>
             <div class="rateStrong" id="record">—</div><div class="ratePct" id="hitRate">Loading…</div>
@@ -73,12 +128,6 @@ a{color:inherit;text-decoration:none}.shell{min-height:100vh}
             <div class="rateStrong" id="yearRecord">—</div><div class="ratePct" id="yearHitRate">Loading…</div>
             <div class="rateMeta" id="yearRateMeta">Official picks tracked YTD</div></div>
         </div>
-      </article>
-
-      <article class="card topCard">
-        <div class="topHead"><h2>Today’s Top 5 Picks</h2><small>Live snapshot</small></div>
-        <div class="topList" id="topList"><div class="loading">Loading today’s published picks…</div></div>
-        <div class="fe-homeLinks"><a class="cta" href="top-picks.html">★ Top Picks <span>→</span></a><a class="cta fe-fixtureCta" href="picks.html">⚽ Today’s Fixtures <span>→</span></a></div>
       </article>
     </section>
   </main>
