@@ -1,0 +1,293 @@
+{
+  "schema": "footyedge-experimental-monte-carlo-v1",
+  "modelVersion": "experimental-poisson-10000-v2",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T13:43:14.155Z",
+  "mode": "shadow_only",
+  "usedForOfficialPicks": false,
+  "simulationsPerFixture": 10000,
+  "totalSimulations": 40000,
+  "sourceDates": {
+    "research": "2027-01-01T13:42:50.851Z",
+    "analytics": "2027-01-01T13:43:11.267141+00:00",
+    "h2h": "2027-01-01",
+    "teamNews": null,
+    "standings": "2027-01-01T13:43:11.707Z"
+  },
+  "assumptions": {
+    "goalDistribution": "independent Poisson with mildly shrunk recency-weighted scoring/conceding rates",
+    "homeAdvantageMultiplier": 1.1,
+    "awayAdjustmentMultiplier": 0.94,
+    "leagueGoalBaseline": "current date-qualified prior match snapshots in research base",
+    "xgAndShots": "only verified matched team stats; xG absent for most fixtures",
+    "h2h": "3% blend when at least three verified prior meetings",
+    "standingsStrength": "ESPN season table PPG and goal difference, sample-size damped, capped goal rate adjustment",
+    "playerLineups": "context-only; no invented quantitative effect",
+    "marketOdds": "excluded",
+    "scope": "men only, all archived league fixtures"
+  },
+  "coverage": {
+    "fixtures": 4,
+    "preKickoff": 3,
+    "postKickoff": 1,
+    "atLeastEightEach": 4,
+    "shotJoined": 0,
+    "realXg": 0,
+    "projectedXI": 0,
+    "standingsJoined": 4
+  },
+  "note": "Each result is a Monte Carlo simulation count, not independently validated or calibrated betting confidence. Backtests needed before production picks or price comparisons.",
+  "fixtures": [
+    {
+      "fixtureId": "401879182",
+      "league": "eng.1",
+      "kickoff": "2027-01-01T20:00Z",
+      "home": "Leeds United",
+      "away": "Everton",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.989,
+        "away": 0.92
+      },
+      "winDrawLossPct": {
+        "homeWin": 62.63,
+        "draw": 21.04,
+        "awayWin": 16.33
+      },
+      "predictedScore": "1-0",
+      "predictedScoreProbabilityPct": 11.11,
+      "mostLikelyScores": [
+        {
+          "score": "1-0",
+          "probabilityPct": 11.11
+        },
+        {
+          "score": "2-0",
+          "probabilityPct": 10.87
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 10.39
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 79.26,
+        "over2_5": 55.62,
+        "under3_5": 67.02,
+        "bttsYes": 52.18
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900845",
+      "league": "ksa.1",
+      "kickoff": "2027-01-01T12:50Z",
+      "home": "Abha",
+      "away": "Al Fateh",
+      "status": "post_kickoff_research_run_not_valid_pre_match",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.389,
+        "away": 1.262
+      },
+      "winDrawLossPct": {
+        "homeWin": 40.9,
+        "draw": 26.25,
+        "awayWin": 32.85
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 12.79,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 12.79
+        },
+        {
+          "score": "1-0",
+          "probabilityPct": 9.71
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 9.15
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 74.81,
+        "over2_5": 49.62,
+        "under3_5": 72.14,
+        "bttsYes": 54.45
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 4,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900838",
+      "league": "ksa.1",
+      "kickoff": "2027-01-01T14:00Z",
+      "home": "Neom SC",
+      "away": "Al Ahli",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.311,
+        "away": 1.886
+      },
+      "winDrawLossPct": {
+        "homeWin": 26.68,
+        "draw": 22.04,
+        "awayWin": 51.28
+      },
+      "predictedScore": "1-2",
+      "predictedScoreProbabilityPct": 10.28,
+      "mostLikelyScores": [
+        {
+          "score": "1-2",
+          "probabilityPct": 10.28
+        },
+        {
+          "score": "1-1",
+          "probabilityPct": 10.03
+        },
+        {
+          "score": "0-1",
+          "probabilityPct": 7.53
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 82.77,
+        "over2_5": 62,
+        "under3_5": 61.11,
+        "bttsYes": 61.34
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 2,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    },
+    {
+      "fixtureId": "401900840",
+      "league": "ksa.1",
+      "kickoff": "2027-01-01T16:30Z",
+      "home": "Al Nassr",
+      "away": "Al Hilal",
+      "status": "pre_kickoff_experimental",
+      "simulations": 10000,
+      "expectedGoals": {
+        "home": 1.52,
+        "away": 1.712
+      },
+      "winDrawLossPct": {
+        "homeWin": 33.81,
+        "draw": 23.75,
+        "awayWin": 42.44
+      },
+      "predictedScore": "1-1",
+      "predictedScoreProbabilityPct": 10.78,
+      "mostLikelyScores": [
+        {
+          "score": "1-1",
+          "probabilityPct": 10.78
+        },
+        {
+          "score": "1-2",
+          "probabilityPct": 8.97
+        },
+        {
+          "score": "2-1",
+          "probabilityPct": 7.81
+        }
+      ],
+      "marketsPct": {
+        "over1_5": 83.47,
+        "over2_5": 62.33,
+        "under3_5": 60.13,
+        "bttsYes": 64.36
+      },
+      "dataQuality": {
+        "level": "limited_experimental",
+        "homeHistoryGames": 10,
+        "awayHistoryGames": 10,
+        "verifiedStandings": true,
+        "verifiedShotJoin": false,
+        "verifiedXg": false,
+        "h2hGames": 5,
+        "datedProjectedXI": false,
+        "missingInputs": [
+          "calibrated_player_absence_impact",
+          "verified_xg"
+        ]
+      },
+      "usedFactors": [
+        "last_10_recency_weighted_goals_for_against",
+        "venue_home_advantage",
+        "league_sample_shrinkage",
+        "verified_season_strength",
+        "last_5_h2h_small_weight"
+      ],
+      "teamNewsContext": "No verified matching XI/news in dated provider cache; no lineup adjustment.",
+      "warning": "Exploratory Poisson Monte Carlo estimates, not calibrated probabilities or betting guarantees."
+    }
+  ]
+}
